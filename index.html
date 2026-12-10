@@ -547,7 +547,7 @@ var KHUTBAH=[{"id": 1, "k": 0, "j": "Muharram: Awal Tahun, Awal Muhasabah", "m":
 
 // ── STATE ──
 var curKat=-1, curId=-1;
-var TP={on:false,spd:2,fs:22,raf:null,last:null,speeds:{1:.03,2:.06,3:.11,4:.18,5:.28}};
+var TP={on:false,spd:-1,fs:22,raf:null,last:null,speeds:{'-3':.012,'-2':.02,'-1':.03,'0':.045,'1':.065,'2':.09}};
 
 // ── THEME ──
 function toggleTheme(){
@@ -785,7 +785,7 @@ function readKhutbah(id){
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x25CF; '
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x25CF; '
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;<br>'
-      +'<small>&#x644;&#x627; &#x625;&#x650;&#x644;&#x64E;&#x647;&#xى; &#x625;&#x650;&#x644;&#x651;&#x627; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x648;&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x648;&#x644;&#x650;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x652;&#x62D;&#x64E;&#x645;&#x652;&#x62F;&#x64F;</small>'
+      +'<small>&#x644;&#x627; &#x625;&#x650;&#x644;&#x64E;&#x647;&#x64E; &#x625;&#x650;&#x644;&#x651;&#x627; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x648;&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x648;&#x644;&#x650;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x652;&#x62D;&#x64E;&#x645;&#x652;&#x62F;&#x64F;</small>'
       +'</div></div></div>'
       +'<div class="divider"><span class="divider-ic">&#10022;</span></div>';
   }
@@ -857,7 +857,7 @@ function readKhutbah(id){
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x25CF; '
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;<br>'
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;<br>'
-      +'<small>&#x644;&#x627; &#x625;&#x650;&#x644;&#x64E;&#x647;&#x649; &#x625;&#x650;&#x644;&#x651;&#x627; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x648;&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x648;&#x644;&#x650;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x652;&#x62D;&#x64E;&#x645;&#x652;&#x62F;&#x64F;</small>'
+      +'<small>&#x644;&#x627; &#x625;&#x650;&#x644;&#x64E;&#x647;&#x64E; &#x625;&#x650;&#x644;&#x651;&#x627; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x648;&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x648;&#x644;&#x650;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x652;&#x62D;&#x64E;&#x645;&#x652;&#x62F;&#x64F;</small>'
       +'</div></div></div>'
       +'<div class="divider"><span class="divider-ic">&#10022;</span></div>';
   }
@@ -944,7 +944,7 @@ function buildTpContent(x){
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;<br>'
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;<br>'
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;<br>'
-      +'<span style="font-size:.75em">&#x644;&#x627; &#x625;&#x650;&#x644;&#x64E;&#x647;&#x649; &#x625;&#x650;&#x644;&#x651;&#x627; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x648;&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x22C5; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x648;&#x644;&#x650;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x652;&#x62D;&#x64E;&#x645;&#x652;&#x62F;&#x64F;</span>'
+      +'<span style="font-size:.75em">&#x644;&#x627; &#x625;&#x650;&#x644;&#x64E;&#x647;&#x64E; &#x625;&#x650;&#x644;&#x651;&#x627; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x648;&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x22C5; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x648;&#x644;&#x650;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x652;&#x62D;&#x64E;&#x645;&#x652;&#x62F;&#x64F;</span>'
       +'</div>';
   }
   h+='<p class="tp-sec" style="font-size:.6em;color:#555">HAMDALAH &amp; SHALAWAT</p>';
@@ -956,7 +956,7 @@ function buildTpContent(x){
 
   h+='<p class="tp-sec" style="font-size:.6em;color:#555">AYAT AL-QURAN \u2014 '+x.ay.s+'</p>';
   h+='<div class="tp-ar">'+x.ay.a+'</div>';
-  h+='<div class="tp-ltn">'+x.ay.l+'</div>';
+  if(x.ay.l)h+='<div class="tp-ltn">'+x.ay.l+'</div>';
   h+='<div class="tp-tr">'+x.ay.t+'</div>';
 
   h+='<p class="tp-sec" style="font-size:.6em;color:#555">ISI KHUTBAH PERTAMA</p>';
@@ -976,7 +976,7 @@ function buildTpContent(x){
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;<br>'
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;&#x60C; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;<br>'
       +'&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F;<br>'
-      +'<span style="font-size:.75em">&#x644;&#x627; &#x625;&#x650;&#x644;&#x64E;&#x647;&#x649; &#x625;&#x650;&#x644;&#x651;&#x627; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x648;&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x22C5; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x648;&#x644;&#x650;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x652;&#x62D;&#x64E;&#x645;&#x652;&#x62F;&#x64F;</span>'
+      +'<span style="font-size:.75em">&#x644;&#x627; &#x625;&#x650;&#x644;&#x64E;&#x647;&#x64E; &#x625;&#x650;&#x644;&#x651;&#x627; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x648;&#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x22C5; &#x627;&#x644;&#x644;&#x647;&#x64F; &#x623;&#x643;&#x652;&#x628;&#x64E;&#x631;&#x64F; &#x648;&#x644;&#x650;&#x644;&#x651;&#x647;&#x650; &#x627;&#x644;&#x652;&#x62D;&#x64E;&#x645;&#x652;&#x62F;&#x64F;</span>'
       +'</div>';
   }
   h+='<div class="tp-ar" style="font-size:.85em">'+PK2.ar+'</div>';
@@ -1070,8 +1070,8 @@ function tpReset(){
   tpUpd();
 }
 
-function tpSpdUp(){if(TP.spd<5){TP.spd++;document.getElementById('tp-spd').textContent=TP.spd;}}
-function tpSpdDn(){if(TP.spd>1){TP.spd--;document.getElementById('tp-spd').textContent=TP.spd;}}
+function tpSpdUp(){if(TP.spd<2){TP.spd++;document.getElementById('tp-spd').textContent=TP.spd;}}
+function tpSpdDn(){if(TP.spd>-3){TP.spd--;document.getElementById('tp-spd').textContent=TP.spd;}}
 function tpFontUp(){TP.fs=Math.min(TP.fs+2,44);var el=document.getElementById('tp-content');if(el)el.style.fontSize=TP.fs+'px';document.getElementById('tp-fs').textContent=TP.fs;}
 function tpFontDown(){TP.fs=Math.max(TP.fs-2,14);var el=document.getElementById('tp-content');if(el)el.style.fontSize=TP.fs+'px';document.getElementById('tp-fs').textContent=TP.fs;}
 
@@ -1325,10 +1325,16 @@ function buildKhutbahDocx(x){
   var muq=(typeof MUQ!=='undefined'&&(MUQ[x.m]||MUQ[0]))||{};
   var b='';
   b+=dxP(x.j,{sz:36,b:true,jc:'center',color:'1E4D35',before:0,after:60});
-  b+=dxP((kat.nm||'')+'  \u00B7  Khutbah Jumat',{sz:20,jc:'center',color:'B8892A',before:0,after:40});
+  b+=dxP((kat.nm||'')+'  \u00B7  '+(x.type==='eid'?'Khutbah Hari Raya':'Khutbah Jumat'),{sz:20,jc:'center',color:'B8892A',before:0,after:40});
   b+=dxP("Ahlus Sunnah wal Jama'ah \u2014 Madzhab Syafi'i",{sz:18,jc:'center',color:'888888',bottom:'1E4D35',before:0,after:240});
 
   b+=dxP('KHUTBAH PERTAMA',{sz:28,b:true,jc:'center',color:'1E4D35',before:120,after:140});
+  if(x.type==='eid'){
+    b+=dxP('\u2605 Khutbah disampaikan setelah shalat Id \u2014 tanpa adzan sebelumnya',{sz:19,i:true,jc:'center',color:'888888'});
+    b+=dxLbl('TAKBIR PEMBUKA (9\u00D7)');
+    b+=dxP('\u0627\u0644\u0644\u0647\u064F \u0623\u064E\u0643\u0652\u0628\u064E\u0631\u064F \u25CF \u0627\u0644\u0644\u0647\u064F \u0623\u064E\u0643\u0652\u0628\u064E\u0631\u064F \u25CF \u0627\u0644\u0644\u0647\u064F \u0623\u064E\u0643\u0652\u0628\u064E\u0631\u064F \u25CF \u0627\u0644\u0644\u0647\u064F \u0623\u064E\u0643\u0652\u0628\u064E\u0631\u064F \u25CF \u0627\u0644\u0644\u0647\u064F \u0623\u064E\u0643\u0652\u0628\u064E\u0631\u064F \u25CF \u0627\u0644\u0644\u0647\u064F \u0623\u064E\u0643\u0652\u0628\u064E\u0631\u064F \u25CF \u0627\u0644\u0644\u0647\u064F \u0623\u064E\u0643\u0652\u0628\u064E\u0631\u064F \u25CF \u0627\u0644\u0644\u0647\u064F \u0623\u064E\u0643\u0652\u0628\u064E\u0631\u064F \u25CF \u0627\u0644\u0644\u0647\u064F \u0623\u064E\u0643\u0652\u0628\u064E\u0631\u064F',{arab:true,sz:30,color:'1E4D35',shade:'FBF7EC'});
+    b+=dxP('\u0644\u0627 \u0625\u0650\u0644\u064E\u0647\u064E \u0625\u0650\u0644\u0651\u0627 \u0627\u0644\u0644\u0647\u064F \u0648\u0627\u0644\u0644\u0647\u064F \u0623\u0643\u0652\u0628\u064E\u0631\u064F\u060C \u0627\u0644\u0644\u0647\u064F \u0623\u0643\u0652\u0628\u064E\u0631\u064F \u0648\u0644\u0650\u0644\u0651\u0647\u0650 \u0627\u0644\u0652\u062D\u064E\u0645\u0652\u062F\u064F',{arab:true,sz:26,color:'1E4D35'});
+  }
   b+=dxLbl('1\u20132 \u00B7 HAMDALAH & SHALAWAT');
   if(muq.ar)b+=dxP(muq.ar,{arab:true,sz:32,color:'1E4D35',shade:'FBF7EC'});
   if(muq.la)b+=dxP(muq.la,{sz:19,i:true,color:'666666'});
@@ -1350,6 +1356,11 @@ function buildKhutbahDocx(x){
   }
 
   b+=dxP('KHUTBAH KEDUA',{sz:28,b:true,jc:'center',color:'1E4D35',before:360,after:140});
+  if(x.type==='eid'){
+    b+=dxLbl('TAKBIR PEMBUKA (7×)');
+    b+=dxP('اللهُ أَكْبَرُ ● اللهُ أَكْبَرُ ● اللهُ أَكْبَرُ ● اللهُ أَكْبَرُ ● اللهُ أَكْبَرُ ● اللهُ أَكْبَرُ ● اللهُ أَكْبَرُ',{arab:true,sz:30,color:'1E4D35',shade:'FBF7EC'});
+    b+=dxP('لا إِلَهَ إِلّا اللهُ واللهُ أكْبَرُ، اللهُ أكْبَرُ ولِلّهِ الْحَمْدُ',{arab:true,sz:26,color:'1E4D35'});
+  }
   if(typeof PK2!=='undefined'&&PK2&&PK2.ar){
     b+=dxLbl('HAMDALAH \u00B7 SHALAWAT \u00B7 WASIAT TAQWA');
     b+=dxP(PK2.ar,{arab:true,sz:30,color:'1E4D35',shade:'FBF7EC'});
@@ -1883,7 +1894,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     <div class="tp-grp">
       <span class="tp-lbl">Kecepatan</span>
       <button class="tp-cbtn" onclick="tpSpdDn()">&#8722;</button>
-      <span class="tp-val" id="tp-spd">2</span>
+      <span class="tp-val" id="tp-spd">-1</span>
       <button class="tp-cbtn" onclick="tpSpdUp()">+</button>
     </div>
     <div class="tp-grp">
