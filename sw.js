@@ -3,7 +3,7 @@
 //  - Halaman: coba internet dulu, tapi bila lebih dari 4 detik langsung pakai salinan tersimpan.
 //  - Aset (ikon, bonus, font): pakai salinan tersimpan, diperbarui di belakang layar.
 //  - Semua path relatif, jadi tetap jalan walau situs ditaruh di subfolder.
-var CACHE = 'mimbar-digital-v3';
+var CACHE = 'mimbar-digital-v4';
 var PRECACHE = [
   './', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png',
