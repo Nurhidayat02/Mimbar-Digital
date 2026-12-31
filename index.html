@@ -467,8 +467,6 @@ body.dark .sub-section{background:#1A1410}
 .sp-footer{position:absolute;bottom:24px;left:0;right:0;text-align:center;
   font-family:var(--ff,sans-serif);font-size:10px;color:rgba(255,255,255,.2);letter-spacing:.5px;}
 
-'+css+'
-
 /* ── EDIT OVERLAY ── */
 .edit-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9500;
   display:none;align-items:flex-end;justify-content:center}
@@ -634,6 +632,28 @@ body.dark .inst-tr summary{color:var(--gold2)}
   .ar-wrap,.hb,.qb,.sub-section,.ar-wrap *{break-inside:avoid;page-break-inside:avoid}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
+
+/* ══ v2.2.1: pemulihan CSS pembaca yang hilang di versi lama ══ */
+.rdr-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tb{display:inline-flex;align-items:center;gap:5px;padding:9px 14px;border-radius:20px;border:1px solid var(--brd);background:var(--card);color:var(--tx2);font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .1s}
+.tb:hover{background:var(--bg2)}
+.tb:active{transform:scale(.97)}
+.tb.used-on{background:rgba(30,77,53,.1);color:var(--green);border-color:rgba(30,77,53,.35)}
+.notes-section{display:none;background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:14px;margin-top:14px}
+.notes-section.open{display:block}
+.notes-hd{font-size:13px;font-weight:700;color:var(--green);margin:0 0 8px}
+.notes-ta{width:100%;box-sizing:border-box;min-height:110px;border:1.5px solid var(--brd);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;font-family:inherit;background:var(--cream);color:var(--tx);resize:vertical;outline:none}
+.notes-ta:focus{border-color:var(--gold)}
+.notes-info{font-size:11.5px;color:var(--tx3);margin:6px 0 0}
+.dark .notes-hd{color:#D4AA55}
+.dark .notes-info{color:#9A8070}
+.dark .tb.used-on{background:rgba(30,77,53,.3);color:#4CAF7A}
+/* jendela Edit: gaya inti dikunci agar tidak bergantung pada aturan lain */
+#edit-ov{position:fixed!important;inset:0!important;z-index:9500!important}
+.edit-fmt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.edit-fmt button{padding:8px 12px;border-radius:10px;border:1px solid rgba(184,137,42,.35);background:#fff;color:#1a1a1a;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.edit-fmt button:active{background:#f0e6d0}
+.dark .edit-fmt button{background:#251D12;color:#EDE0C8}
 </style>
 
 <!-- Critical UI functions in HEAD so buttons always work -->
@@ -918,8 +938,27 @@ function openEdit(){
   if(hasI2){wrap2.style.display='block';document.getElementById('edit-i2').value=htmlToPlain(khI2(x));}
   else{wrap2.style.display='none';}
   document.getElementById('edit-reset-btn').style.display=isEdited(curId)?'inline-block':'none';
+  edLast='edit-i1';
   ov.classList.add('open');
+  setTimeout(function(){try{var t=document.getElementById('edit-i1');t.focus();t.setSelectionRange(0,0);t.scrollTop=0;}catch(e){}},60);
 }
+// ── Tombol format jendela Edit (menyisipkan penanda ke teks) ──
+var edLast='edit-i1';
+function edTA(){var a=document.activeElement;if(a&&(a.id==='edit-i1'||a.id==='edit-i2'))return a;return document.getElementById(edLast)||document.getElementById('edit-i1');}
+function edFmt(k){
+  var ta=edTA(); if(!ta)return;
+  var s=ta.selectionStart||0,e=ta.selectionEnd||0,v=ta.value,sel=v.slice(s,e),ins,a,b;
+  if(k==='b'||k==='i'){
+    var m=k==='b'?'**':'*'; ins=m+(sel||'teks')+m; a=s+m.length; b=a+(sel||'teks').length;
+  }else{
+    var T={ayat:['[AYAT]','[/AYAT]','Teks Arab\nTerjemah'],hadits:['[HADITS]','[/HADITS]','Teks hadits'],kutipan:['[KUTIPAN]','[/KUTIPAN]','Teks kutipan']}[k];
+    var body=sel||T[2]; ins='\n\n'+T[0]+'\n'+body+'\n'+T[1]+'\n\n'; a=s+2+T[0].length+1; b=a+body.length;
+  }
+  ta.value=v.slice(0,s)+ins+v.slice(e);
+  try{ta.focus();ta.setSelectionRange(a,b);}catch(x){}
+}
+document.addEventListener('focusin',function(ev){var t=ev.target;if(t&&(t.id==='edit-i1'||t.id==='edit-i2'))edLast=t.id;});
+
 function closeEdit(){document.getElementById('edit-ov').classList.remove('open');}
 function commitEdit(){
   var x=KHUTBAH.find(function(k){return k.id===curId;});
@@ -1134,7 +1173,7 @@ function readKhutbah(id){
   h+='<div class="notes-section" id="notes-section">';
   h+='<p class="notes-hd">&#128221; Catatan Pribadi</p>';
   h+='<textarea class="notes-ta" id="notes-ta" placeholder="Tuliskan catatan... (tanggal disampaikan, feedback jamaah, dll)" oninput="saveNote(this.value)">'+(curNote||'')+'</textarea>';
-  h+='<p class="notes-info">Catatan tersimpan otomatis di perangkat ini</p>';
+  h+='<p class="notes-info" id="notes-info">Catatan tersimpan otomatis di perangkat ini</p>';
   h+='</div>';
 
   h+='<div class="rd-nav">';
@@ -2174,7 +2213,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="sp-tagline">Panduan Lengkap Khutbah Jumat &amp; Hari Raya</div>
   <div class="sp-count">103 Khutbah · 3 Bonus · Aswaja · Madzhab Syafi'i</div>
   <button class="sp-btn" onclick="closeSplash()">بِسْمِ اللهِ &nbsp; Mulai</button>
-  <div class="sp-footer">Mimbar Digital v2.2 · Edisi Ramadhan &nbsp;·&nbsp; Hak Cipta Dilindungi</div>
+  <div class="sp-footer">Mimbar Digital v2.2.1 · Edisi Ramadhan &nbsp;·&nbsp; Hak Cipta Dilindungi</div>
 </div>
 
 </head>
@@ -2395,9 +2434,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       <div class="edit-hint">
         &#9998; Ubah, tambah, atau kurangi teks sesuai kebutuhan Anda. Hasilnya langsung dipakai di tampilan baca, <b>Teleprompter</b>, unduhan <b>Word</b>, dan <b>PDF</b>.<br>
         &bull; Pisahkan paragraf dengan <b>baris kosong</b>.<br>
-        &bull; <b>**tebal**</b> &nbsp; <i>*miring*</i> &nbsp; (ketik tanda bintang di kiri-kanan kata).<br>
+        &bull; <b>**tebal**</b> &nbsp; <i>*miring*</i> &nbsp; (pakai tombol di atas, atau ketik tanda bintang di kiri-kanan kata).<br>
         &bull; Ayat, hadits, dan kutipan berada dalam blok <b>[AYAT]...[/AYAT]</b>, <b>[HADITS]...[/HADITS]</b>, <b>[KUTIPAN]...[/KUTIPAN]</b> &mdash; biarkan penandanya tetap ada agar tampil rapi. Pada [AYAT]: baris pertama = Arab, baris berikutnya = terjemah.<br>
         &bull; Tersimpan di HP ini saja. Teks asli tetap aman dan bisa dikembalikan dengan tombol &ldquo;Asli&rdquo;.
+      </div>
+            <div class="edit-fmt" id="edit-fmt">
+        <button type="button" onmousedown="event.preventDefault()" ontouchstart="" onclick="edFmt('b')"><b>B</b> Tebal</button>
+        <button type="button" onmousedown="event.preventDefault()" ontouchstart="" onclick="edFmt('i')"><i>I</i> Miring</button>
+        <button type="button" onmousedown="event.preventDefault()" ontouchstart="" onclick="edFmt('ayat')">Ayat</button>
+        <button type="button" onmousedown="event.preventDefault()" ontouchstart="" onclick="edFmt('hadits')">Hadits</button>
+        <button type="button" onmousedown="event.preventDefault()" ontouchstart="" onclick="edFmt('kutipan')">Kutipan</button>
       </div>
       <label class="edit-lbl">Khutbah Pertama</label>
       <textarea class="edit-ta" id="edit-i1" placeholder="Isi khutbah pertama..."></textarea>
