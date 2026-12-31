@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#1E4D35">
+<title>Perangkat Jumat Lengkap — Mimbar Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1E4D35;--green2:#2A6648;--gold:#C9A227;--gold2:#D4AA45;--bg:#FBF7F0;--card:#FFFFFF;--tx:#2A2A2A;--mut:#6B6B6B;--brd:#ECE4D4;--shade:#FBF7EC;--sh:rgba(30,77,53,.07)}
+:root[data-theme="dark"]{--green:#2E7D5B;--green2:#3A9168;--gold:#E0BA55;--gold2:#EAC968;--bg:#0E1F17;--card:#16281F;--tx:#EAE6DC;--mut:#9FB0A6;--brd:#24382C;--shade:#1A2E23;--sh:rgba(0,0,0,.3)}
+*{margin:0;padding:0;box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;transition:background .3s}
+header{position:sticky;top:0;z-index:50;background:var(--green);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.hd{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:14px 16px}
+.hd-logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hd-ti{flex:1;min-width:0}.hd-ti h1{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;line-height:1.1}.hd-ti p{font-size:.72rem;opacity:.85;font-weight:500}
+.hd-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);border:none;color:#fff;font-size:1.1rem;cursor:pointer;flex:none}
+.hd-btn:active{transform:scale(.92)}
+.backbar{max-width:720px;margin:0 auto;padding:10px 16px 0}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:.82rem;font-weight:600;text-decoration:none;background:var(--card);border:1px solid var(--brd);padding:7px 13px;border-radius:9px}
+:root[data-theme="dark"] .back{color:var(--gold2)}
+.hero{background:linear-gradient(160deg,var(--green),var(--green2));color:#fff;padding:20px 16px 24px;text-align:center}
+.hero-wrap{max-width:720px;margin:0 auto}
+.hero .bism{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:1.4rem;direction:rtl;margin-bottom:8px;color:var(--gold2)}
+.hero h2{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:4px}
+.hero p{font-size:.84rem;opacity:.9;max-width:460px;margin:0 auto}
+.search-sec{max-width:720px;margin:0 auto;padding:16px 16px 4px}
+.search-box{display:flex;align-items:center;gap:9px;background:var(--card);border:1.5px solid var(--brd);border-radius:13px;padding:12px 15px;box-shadow:0 2px 8px var(--sh)}
+.search-box svg{width:18px;height:18px;opacity:.5;flex:none}
+#q{flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:1rem;color:var(--tx);font-family:inherit}
+#q::placeholder{color:var(--mut);opacity:.7}
+.chips{max-width:720px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:14px 16px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:999px;background:var(--card);border:1.5px solid var(--brd);color:var(--tx);font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}.chip:active{transform:scale(.96)}
+#content{max-width:720px;margin:0 auto}
+.sec-lbl{padding:18px 18px 8px;display:flex;align-items:center;gap:9px}
+.sec-lbl .ic{font-size:1.2rem}.sec-lbl h3{font-family:'Playfair Display',serif;font-size:1.12rem;font-weight:700;color:var(--green)}
+:root[data-theme="dark"] .sec-lbl h3{color:var(--gold2)}
+.sec-lbl .cnt{margin-left:auto;font-size:.72rem;color:var(--mut);font-weight:600;background:var(--shade);padding:3px 10px;border-radius:999px}
+.list{padding:0 16px 90px}
+.item{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px var(--sh)}
+.item-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.item-num{width:26px;height:26px;border-radius:8px;background:var(--green);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.item-ti{flex:1;font-weight:700;font-size:1.02rem;color:var(--green);line-height:1.35}
+:root[data-theme="dark"] .item-ti{color:var(--gold2)}
+.ar{font-family:'Amiri','Noto Naskh Arabic',serif;direction:rtl;text-align:right;font-size:1.6rem;line-height:2.15;color:var(--tx);padding:4px 2px 10px}
+.lt{font-size:.88rem;font-style:italic;color:var(--mut);padding:8px 12px;background:var(--shade);border-radius:10px;margin-bottom:8px;line-height:1.7}
+.tr{font-size:.95rem;color:var(--tx);line-height:1.7;padding:0 2px}
+.body{font-size:.95rem;color:var(--tx);line-height:1.8}
+.body ol,.body ul{margin:6px 0 2px;padding-right:4px;padding-left:20px}
+.body li{margin-bottom:8px}
+.body li b,.body b{color:var(--green)}
+:root[data-theme="dark"] .body li b,:root[data-theme="dark"] .body b{color:var(--gold2)}
+.body p{margin-bottom:9px}
+.note{background:var(--shade);border-right:3px solid var(--gold);padding:9px 12px;border-radius:8px;font-size:.86rem;color:var(--mut);margin-top:10px;line-height:1.6}
+.ft{display:flex;align-items:center;gap:10px;margin-top:13px;padding-top:11px;border-top:1px dashed var(--brd)}
+.src{font-size:.75rem;color:var(--gold);font-weight:700;flex:1}
+:root[data-theme="dark"] .src{color:var(--gold2)}
+.copy-btn{display:flex;align-items:center;gap:5px;background:var(--shade);border:1px solid var(--brd);color:var(--green);font-size:.78rem;font-weight:600;padding:7px 13px;border-radius:9px;cursor:pointer;font-family:inherit}
+:root[data-theme="dark"] .copy-btn{color:var(--gold2)}
+.copy-btn svg{width:14px;height:14px}.copy-btn:active{transform:scale(.95)}.copy-btn.done{background:var(--green);color:#fff;border-color:var(--green)}
+.empty{text-align:center;padding:56px 24px;color:var(--mut)}.empty .big{font-size:2.4rem;margin-bottom:10px}
+footer{max-width:720px;margin:0 auto;text-align:center;padding:22px 16px 30px;color:var(--mut);font-size:.76rem;border-top:1px solid var(--brd)}
+footer b{color:var(--green)}:root[data-theme="dark"] footer b{color:var(--gold2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(100px);background:var(--green);color:#fff;padding:11px 22px;border-radius:999px;font-size:.88rem;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .3s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="hd-logo">🕌</div>
+    <div class="hd-ti"><h1>Perangkat Jumat</h1><p>Mimbar Digital · Aswaja</p></div>
+    <button class="hd-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+  </div>
+</header>
+<div class="backbar"><a class="back" href="index.html">‹ Mimbar Digital</a></div>
+
+<div class="hero">
+  <div class="hero-wrap">
+    <div class="bism">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <h2>Perangkat Jumat Lengkap</h2>
+    <p>Teks bilal, adzan, niat, rukun &amp; syarat khutbah, serta adab khatib — pegangan lengkap di atas mimbar.</p>
+  </div>
+</div>
+
+<div class="search-sec">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="q" type="search" placeholder="Cari (mis. bilal, niat, rukun, adzan)…" oninput="render()" autocomplete="off">
+  </div>
+</div>
+<div class="chips" id="chips"></div>
+<div id="content"></div>
+
+<footer><b>Perangkat Jumat Lengkap</b> — bonus Mimbar Digital<br>Rujukan Madzhab Syafi'i · Ahlus Sunnah wal Jama'ah</footer>
+<div class="toast" id="toast">Tersalin ✓</div>
+
+<script>
+var KAT=[
+ {nm:"Teks Bilal Jumat",ic:"📢"},
+ {nm:"Adzan & Iqamah",ic:"🔊"},
+ {nm:"Niat Shalat Jumat",ic:"☝️"},
+ {nm:"Rukun Khutbah",ic:"✅"},
+ {nm:"Syarat Sah & Wajib",ic:"📋"},
+ {nm:"Adab & Sunnah Khatib",ic:"🎓"}
+];
+var D=[
+/* ===== BILAL ===== */
+{c:0,ti:"Seruan Bilal (sebelum khatib naik mimbar)",
+ ar:"يَا مَعَاشِرَ الْمُسْلِمِيْنَ وَزُمْرَةَ الْمُؤْمِنِيْنَ، أَرْشَدَكُمُ اللهُ وَإِيَّانَا بِاتِّبَاعِ أَوَامِرِهِ، وَاجْتِنَابِ نَوَاهِيْهِ، وَتَمَسَّكُوْا بِحَبْلِ اللهِ الْمَتِيْنِ. قَالَ اللهُ تَعَالَى: إِنَّ اللهَ وَمَلَائِكَتَهُ يُصَلُّوْنَ عَلَى النَّبِيِّ، يَا أَيُّهَا الَّذِيْنَ آمَنُوْا صَلُّوْا عَلَيْهِ وَسَلِّمُوْا تَسْلِيْمًا",
+ l:"Ya ma'asyiral muslimin wa zumratal mu'minin, arsyadakumullahu wa iyyana bittiba'i awamirih, wajtinabi nawahih, wa tamassaku bi hablillahil matin. Qalallahu ta'ala: Innallaha wa mala'ikatahu yushalluna 'alan-nabiy, ya ayyuhalladzina amanu shallu 'alaihi wa sallimu taslima.",
+ t:"Wahai sekalian kaum muslimin dan golongan mukminin, semoga Allah memberi petunjuk kepada kalian dan kami untuk mengikuti perintah-perintah-Nya dan menjauhi larangan-larangan-Nya, serta berpegang teguhlah pada tali (agama) Allah yang kokoh. Allah berfirman: Sesungguhnya Allah dan para malaikat-Nya bershalawat untuk Nabi. Wahai orang-orang beriman, bershalawatlah kalian untuknya dan ucapkanlah salam penghormatan kepadanya.",
+ s:"QS. Al-Ahzab: 56 · versi masyhur NU"},
+{c:0,ti:"Doa Bilal (saat khatib duduk di antara dua khutbah)",
+ ar:"اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ، اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ. اللَّهُمَّ أَصْلِحْ وُلَاةَ الْمُسْلِمِيْنَ، وَانْصُرِ الْإِسْلَامَ وَالْمُسْلِمِيْنَ، بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ",
+ l:"Allahumma shalli 'ala sayyidina Muhammad, Allahumma shalli wa sallim 'alaih. Allahumma ashlih wulatal muslimin, wanshuril-islama wal-muslimin, bi rahmatika ya arhamar-rahimin.",
+ t:"Ya Allah, limpahkanlah shalawat kepada junjungan kami Nabi Muhammad. Ya Allah, perbaikilah para pemimpin kaum muslimin, tolonglah Islam dan kaum muslimin, dengan rahmat-Mu wahai Yang Maha Penyayang.",
+ s:"Doa bilal masyhur (ada variasi tiap daerah)"},
+{c:0,ti:"Anjuran Diam Ketika Khutbah (dasar)",
+ ar:"إِذَا قُلْتَ لِصَاحِبِكَ أَنْصِتْ يَوْمَ الْجُمُعَةِ وَالْإِمَامُ يَخْطُبُ فَقَدْ لَغَوْتَ",
+ l:"Idza qulta li shahibika anshit yaumal-jumu'ati wal-imamu yakhthubu faqad laghawt.",
+ t:"Apabila engkau berkata kepada temanmu 'diamlah' pada hari Jumat saat imam sedang berkhutbah, maka sungguh engkau telah berbuat sia-sia.",
+ s:"HR. Bukhari & Muslim"},
+
+/* ===== ADZAN & IQAMAH ===== */
+{c:1,ti:"Lafal Adzan",
+ ar:"اَللهُ أَكْبَرُ اَللهُ أَكْبَرُ ×٢ — أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ ×٢ — أَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللهِ ×٢ — حَيَّ عَلَى الصَّلَاةِ ×٢ — حَيَّ عَلَى الْفَلَاحِ ×٢ — اَللهُ أَكْبَرُ اَللهُ أَكْبَرُ — لَا إِلَهَ إِلَّا اللهُ",
+ l:"Allahu akbar Allahu akbar (2x) · Asyhadu an la ilaha illallah (2x) · Asyhadu anna Muhammadar-rasulullah (2x) · Hayya 'alash-shalah (2x) · Hayya 'alal-falah (2x) · Allahu akbar Allahu akbar · La ilaha illallah.",
+ t:"Allah Maha Besar (2x). Aku bersaksi tiada Tuhan selain Allah (2x). Aku bersaksi Muhammad utusan Allah (2x). Mari menuju shalat (2x). Mari menuju kemenangan (2x). Allah Maha Besar. Tiada Tuhan selain Allah.",
+ s:"Adzan (untuk Jumat: 1 kali setelah khatib naik, atau 2 kali sesuai 'urf setempat)"},
+{c:1,ti:"Lafal Iqamah",
+ ar:"اَللهُ أَكْبَرُ اَللهُ أَكْبَرُ — أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ — أَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللهِ — حَيَّ عَلَى الصَّلَاةِ — حَيَّ عَلَى الْفَلَاحِ — قَدْ قَامَتِ الصَّلَاةُ قَدْ قَامَتِ الصَّلَاةُ — اَللهُ أَكْبَرُ اَللهُ أَكْبَرُ — لَا إِلَهَ إِلَّا اللهُ",
+ l:"Allahu akbar Allahu akbar · Asyhadu an la ilaha illallah · Asyhadu anna Muhammadar-rasulullah · Hayya 'alash-shalah · Hayya 'alal-falah · Qad qamatish-shalah (2x) · Allahu akbar Allahu akbar · La ilaha illallah.",
+ t:"Allah Maha Besar (2x). Aku bersaksi tiada Tuhan selain Allah. Aku bersaksi Muhammad utusan Allah. Mari menuju shalat. Mari menuju kemenangan. Sungguh shalat akan didirikan (2x). Allah Maha Besar. Tiada Tuhan selain Allah.",
+ s:"Iqamah"},
+{c:1,ti:"Doa Setelah Adzan",
+ ar:"اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",
+ l:"Allahumma rabba hadzihid-da'watit-tammah wash-shalatil-qa'imah, ati Muhammadanil-wasilata wal-fadhilah, wab'ats-hu maqamam mahmudanil-ladzi wa'adtah.",
+ t:"Ya Allah, Tuhan pemilik seruan yang sempurna dan shalat yang ditegakkan ini, berikanlah kepada Nabi Muhammad wasilah dan keutamaan, serta bangkitkanlah ia pada kedudukan terpuji yang telah Engkau janjikan.",
+ s:"HR. Bukhari"},
+
+/* ===== NIAT ===== */
+{c:2,ti:"Niat Shalat Jumat (Makmum)",
+ ar:"أُصَلِّيْ فَرْضَ الْجُمُعَةِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ مَأْمُوْمًا لِلّهِ تَعَالَى",
+ l:"Ushalli fardhal-jumu'ati rak'ataini mustaqbilal-qiblati ma'muman lillahi ta'ala.",
+ t:"Aku berniat shalat fardhu Jumat dua rakaat menghadap kiblat sebagai makmum karena Allah Ta'ala.",
+ s:"Niat makmum"},
+{c:2,ti:"Niat Shalat Jumat (Imam)",
+ ar:"أُصَلِّيْ فَرْضَ الْجُمُعَةِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ إِمَامًا لِلّهِ تَعَالَى",
+ l:"Ushalli fardhal-jumu'ati rak'ataini mustaqbilal-qiblati imaman lillahi ta'ala.",
+ t:"Aku berniat shalat fardhu Jumat dua rakaat menghadap kiblat sebagai imam karena Allah Ta'ala.",
+ s:"Niat imam"},
+
+/* ===== RUKUN KHUTBAH ===== */
+{c:3,ti:"5 Rukun Khutbah (Madzhab Syafi'i)",
+ body:"<p>Khutbah Jumat memiliki lima rukun yang wajib dipenuhi. Jika salah satu tertinggal, khutbah tidak sah:</p><ol>"
+   +"<li><b>Memuji Allah (hamdalah)</b> — pada khutbah pertama dan kedua, dengan lafal yang mengandung kata <i>al-hamd</i> dan lafzhul jalalah (Allah).</li>"
+   +"<li><b>Membaca shalawat kepada Nabi ﷺ</b> — pada kedua khutbah.</li>"
+   +"<li><b>Berwasiat takwa</b> — pada kedua khutbah, mengajak jamaah bertakwa kepada Allah.</li>"
+   +"<li><b>Membaca satu ayat Al-Qur'an</b> — pada salah satu khutbah (lebih utama di khutbah pertama), ayat yang sempurna maknanya.</li>"
+   +"<li><b>Berdoa untuk kaum mukminin</b> — pada khutbah kedua, memohon kebaikan untuk kaum muslimin.</li>"
+   +"</ol>",
+ note:"Tiga rukun pertama (hamdalah, shalawat, wasiat takwa) wajib ada di KEDUA khutbah."},
+
+/* ===== SYARAT ===== */
+{c:4,ti:"Syarat Sah Dua Khutbah",
+ body:"<ol>"
+   +"<li>Kelima rukun diucapkan dalam <b>bahasa Arab</b>.</li>"
+   +"<li>Dilaksanakan setelah <b>masuk waktu Dzuhur</b>.</li>"
+   +"<li>Khatib <b>berdiri</b> jika mampu.</li>"
+   +"<li><b>Duduk sebentar</b> di antara dua khutbah (dengan tuma'ninah).</li>"
+   +"<li><b>Berkesinambungan (muwalah)</b> — antar rukun dan antara khutbah dengan shalat tidak diselingi jeda lama.</li>"
+   +"<li>Khatib <b>suci dari hadas</b> (kecil & besar) dan <b>dari najis</b> (badan, pakaian, tempat).</li>"
+   +"<li><b>Menutup aurat</b>.</li>"
+   +"<li>Rukun khutbah <b>terdengar</b> oleh minimal 40 jamaah (menurut pendapat masyhur Syafi'iyah).</li>"
+   +"</ol>"},
+{c:4,ti:"Syarat Wajib Shalat Jumat",
+ body:"<p>Shalat Jumat wajib atas setiap orang yang memenuhi syarat berikut:</p><ol>"
+   +"<li><b>Islam</b></li><li><b>Baligh</b> (dewasa)</li><li><b>Berakal</b></li>"
+   +"<li><b>Laki-laki</b> (perempuan tidak wajib, tetapi sah jika ikut)</li>"
+   +"<li><b>Merdeka</b></li><li><b>Sehat</b> (tidak ada udzur seperti sakit)</li>"
+   +"<li><b>Mukim/menetap</b> (bukan musafir)</li></ol>",
+ note:"Yang tidak wajib (musafir, sakit, perempuan) tetap wajib shalat Dzuhur sebagai gantinya bila tidak ikut Jumat."},
+{c:4,ti:"Syarat Sah Pelaksanaan Jumat",
+ body:"<ol>"
+   +"<li>Dikerjakan pada <b>waktu Dzuhur</b>.</li>"
+   +"<li>Dilaksanakan di <b>kawasan pemukiman</b> (desa/kota), bukan di tempat tak berpenghuni.</li>"
+   +"<li>Dikerjakan secara <b>berjamaah</b>.</li>"
+   +"<li>Jumlah jamaah mencukupi — <b>minimal 40 orang</b> ahli Jumat menurut pendapat masyhur Syafi'iyah.</li>"
+   +"<li>Didahului oleh <b>dua khutbah</b>.</li>"
+   +"<li>Tidak didahului atau bersamaan dengan Jumat lain dalam satu kawasan (ta'addud) tanpa hajat.</li>"
+   +"</ol>"},
+
+/* ===== ADAB KHATIB ===== */
+{c:5,ti:"Adab & Sunnah Khatib di Mimbar",
+ body:"<ol>"
+   +"<li><b>Suci</b> dari hadas dan najis, serta <b>berpakaian rapi</b> (disunnahkan putih) dan memakai wewangian.</li>"
+   +"<li><b>Memberi salam</b> kepada jamaah ketika naik mimbar, lalu duduk hingga adzan selesai.</li>"
+   +"<li><b>Memegang tongkat</b> (sunnah) dengan tangan kiri, dan menghadap lurus ke arah jamaah.</li>"
+   +"<li><b>Menyampaikan dengan suara lantang</b>, jelas, dan penuh penghayatan agar menggugah hati.</li>"
+   +"<li><b>Meringkas khutbah</b> dan memanjangkan shalat — sesuai tuntunan Nabi ﷺ.</li>"
+   +"<li><b>Tidak banyak bergerak</b> atau menoleh ke kanan-kiri secara berlebihan.</li>"
+   +"<li><b>Berdoa untuk kaum muslimin</b> dengan sungguh-sungguh di khutbah kedua.</li>"
+   +"</ol>",
+ note:"Nabi ﷺ bersabda: \u201cPanjangnya shalat seseorang dan pendeknya khutbahnya adalah tanda kepahamannya (dalam agama).\u201d (HR. Muslim)"}
+];
+
+var curKat=-1;
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderChips(){
+  var h='<div class="chip'+(curKat===-1?' on':'')+'" onclick="setKat(-1)">Semua</div>';
+  KAT.forEach(function(k,i){h+='<div class="chip'+(curKat===i?' on':'')+'" onclick="setKat('+i+')">'+k.ic+' '+k.nm+'</div>';});
+  document.getElementById('chips').innerHTML=h;
+}
+function setKat(i){curKat=i;document.getElementById('q').value='';renderChips();render();window.scrollTo({top:0,behavior:'smooth'});}
+function card(d,idx){
+  var h='<div class="item"><div class="item-top"><div class="item-num">'+(idx+1)+'</div><div class="item-ti">'+esc(d.ti)+'</div></div>';
+  if(d.ar){h+='<div class="ar">'+d.ar+'</div>';}
+  if(d.l){h+='<div class="lt">'+esc(d.l)+'</div>';}
+  if(d.t){h+='<div class="tr">'+esc(d.t)+'</div>';}
+  if(d.body){h+='<div class="body">'+d.body+'</div>';}
+  if(d.note){h+='<div class="note">'+d.note+'</div>';}
+  h+='<div class="ft"><div class="src">'+esc(d.s||'')+'</div>';
+  if(d.ar){h+='<button class="copy-btn" onclick="copyItem(this,'+D.indexOf(d)+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Salin</button>';}
+  h+='</div></div>';
+  return h;
+}
+function render(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var list=D.filter(function(d){
+    if(curKat!==-1&&d.c!==curKat)return false;
+    if(!q)return true;
+    return (d.ti.toLowerCase().indexOf(q)>=0)||((d.t||'').toLowerCase().indexOf(q)>=0)||((d.l||'').toLowerCase().indexOf(q)>=0)||((d.body||'').toLowerCase().indexOf(q)>=0)||((d.s||'').toLowerCase().indexOf(q)>=0);
+  });
+  var el=document.getElementById('content');
+  if(!list.length){el.innerHTML='<div class="empty"><div class="big">🔍</div>Tidak ada yang cocok.</div>';return;}
+  var h='';
+  if(q||curKat!==-1){
+    var lbl=q?{ic:'🔍',nm:'Hasil pencarian'}:KAT[curKat];
+    h+='<div class="sec-lbl"><span class="ic">'+lbl.ic+'</span><h3>'+lbl.nm+'</h3><span class="cnt">'+list.length+'</span></div><div class="list">'+list.map(card).join('')+'</div>';
+  }else{
+    KAT.forEach(function(k,i){var sub=D.filter(function(d){return d.c===i;});h+='<div class="sec-lbl"><span class="ic">'+k.ic+'</span><h3>'+k.nm+'</h3><span class="cnt">'+sub.length+'</span></div><div class="list">'+sub.map(card).join('')+'</div>';});
+  }
+  el.innerHTML=h;
+}
+function copyItem(btn,i){
+  var d=D[i];var txt=d.ti+'\n\n'+(d.ar||'')+'\n\n'+(d.l||'')+(d.t?'\n\n"'+d.t+'"':'')+(d.s?'\n('+d.s+')':'');
+  function ok(){btn.classList.add('done');btn.innerHTML='✓ Tersalin';showToast();setTimeout(function(){btn.classList.remove('done');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Salin';},1600);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok).catch(function(){fb(txt);ok();});}else{fb(txt);ok();}
+}
+function fb(txt){try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e){}}
+var tT;function showToast(){var t=document.getElementById('toast');t.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('show');},1500);}
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');var n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);document.getElementById('theme-btn').textContent=n==='dark'?'☀️':'🌙';try{localStorage.setItem('md-theme',n);}catch(e){}}
+(function(){try{var t=localStorage.getItem('md-theme');if(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('theme-btn').textContent=t==='dark'?'☀️':'🌙';}}catch(e){}})();
+renderChips();render();
+</script>
+</body>
+</html>

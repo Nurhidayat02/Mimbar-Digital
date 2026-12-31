@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#1E4D35">
+<title>Doa Pilihan — Mimbar Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1E4D35; --green2:#2A6648; --gold:#C9A227; --gold2:#D4AA45;
+  --bg:#FBF7F0; --card:#FFFFFF; --tx:#2A2A2A; --mut:#6B6B6B;
+  --brd:#ECE4D4; --shade:#FBF7EC; --sh:rgba(30,77,53,.07);
+}
+:root[data-theme="dark"]{
+  --green:#2E7D5B; --green2:#3A9168; --gold:#E0BA55; --gold2:#EAC968;
+  --bg:#0E1F17; --card:#16281F; --tx:#EAE6DC; --mut:#9FB0A6;
+  --brd:#24382C; --shade:#1A2E23; --sh:rgba(0,0,0,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;transition:background .3s}
+.wrap{max-width:720px;margin:0 auto}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:var(--green);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.hd{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:14px 16px}
+.hd-logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hd-ti{flex:1;min-width:0}
+.hd-ti h1{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;line-height:1.1}
+.hd-ti p{font-size:.72rem;opacity:.85;font-weight:500}
+.hd-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);border:none;color:#fff;font-size:1.15rem;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.hd-btn:active{transform:scale(.92)}
+.backbar{max-width:720px;margin:0 auto;padding:10px 16px 0}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:.82rem;font-weight:600;text-decoration:none;background:var(--card);border:1px solid var(--brd);padding:7px 13px;border-radius:9px}
+:root[data-theme="dark"] .back{color:var(--gold2)}
+
+/* Hero */
+.hero{background:linear-gradient(160deg,var(--green) 0%,var(--green2) 100%);color:#fff;padding:22px 16px 26px;text-align:center}
+.hero-wrap{max-width:720px;margin:0 auto}
+.hero .bism{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:1.5rem;direction:rtl;margin-bottom:8px;color:var(--gold2)}
+.hero h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:4px}
+.hero p{font-size:.85rem;opacity:.9;max-width:460px;margin:0 auto}
+
+/* Search */
+.search-sec{padding:16px 16px 4px}
+.search-box{display:flex;align-items:center;gap:9px;background:var(--card);border:1.5px solid var(--brd);border-radius:13px;padding:12px 15px;box-shadow:0 2px 8px var(--sh)}
+.search-box svg{width:18px;height:18px;opacity:.5;flex:none}
+#q{flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:1rem;color:var(--tx);font-family:inherit}
+#q::placeholder{color:var(--mut);opacity:.7}
+
+/* Category chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:999px;background:var(--card);border:1.5px solid var(--brd);color:var(--tx);font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:.15s}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip:active{transform:scale(.96)}
+
+/* Section label */
+.sec-lbl{padding:18px 18px 8px;display:flex;align-items:center;gap:9px}
+.sec-lbl .ic{font-size:1.2rem}
+.sec-lbl h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--green)}
+:root[data-theme="dark"] .sec-lbl h3{color:var(--gold2)}
+.sec-lbl .cnt{margin-left:auto;font-size:.72rem;color:var(--mut);font-weight:600;background:var(--shade);padding:3px 10px;border-radius:999px}
+
+/* Doa card */
+.list{padding:0 16px 90px}
+.doa{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:18px 18px 14px;margin-bottom:14px;box-shadow:0 2px 10px var(--sh)}
+.doa-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.doa-num{width:26px;height:26px;border-radius:8px;background:var(--green);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.doa-ti{flex:1;font-weight:700;font-size:1.02rem;color:var(--green);line-height:1.35}
+:root[data-theme="dark"] .doa-ti{color:var(--gold2)}
+.doa-ar{font-family:'Amiri','Noto Naskh Arabic',serif;direction:rtl;text-align:right;font-size:1.65rem;line-height:2.15;color:var(--tx);padding:6px 2px 10px;font-weight:400}
+.doa-lt{font-size:.88rem;font-style:italic;color:var(--mut);padding:8px 12px;background:var(--shade);border-radius:10px;margin-bottom:8px;line-height:1.7}
+.doa-tr{font-size:.95rem;color:var(--tx);line-height:1.7;padding:0 2px}
+.doa-ft{display:flex;align-items:center;gap:10px;margin-top:13px;padding-top:11px;border-top:1px dashed var(--brd)}
+.doa-src{font-size:.75rem;color:var(--gold);font-weight:700;flex:1;letter-spacing:.2px}
+:root[data-theme="dark"] .doa-src{color:var(--gold2)}
+.copy-btn{display:flex;align-items:center;gap:5px;background:var(--shade);border:1px solid var(--brd);color:var(--green);font-size:.78rem;font-weight:600;padding:7px 13px;border-radius:9px;cursor:pointer;font-family:inherit}
+:root[data-theme="dark"] .copy-btn{color:var(--gold2)}
+.copy-btn svg{width:14px;height:14px}
+.copy-btn:active{transform:scale(.95)}
+.copy-btn.done{background:var(--green);color:#fff;border-color:var(--green)}
+
+.empty{text-align:center;padding:56px 24px;color:var(--mut)}
+.empty .big{font-size:2.4rem;margin-bottom:10px}
+
+footer{text-align:center;padding:22px 16px 30px;color:var(--mut);font-size:.76rem;border-top:1px solid var(--brd)}
+footer b{color:var(--green)}
+:root[data-theme="dark"] footer b{color:var(--gold2)}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(100px);background:var(--green);color:#fff;padding:11px 22px;border-radius:999px;font-size:.88rem;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .3s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="hd-logo">🤲</div>
+    <div class="hd-ti"><h1>Doa Pilihan</h1><p>Mimbar Digital · Aswaja</p></div>
+    <button class="hd-btn" id="theme-btn" onclick="toggleTheme()" title="Mode gelap/terang">🌙</button>
+  </div>
+</header>
+<div class="backbar"><a class="back" href="index.html">‹ Mimbar Digital</a></div>
+
+<div class="hero">
+  <div class="hero-wrap">
+    <div class="bism">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <h2>Kumpulan Doa Pilihan</h2>
+    <p>Doa-doa terbaik dari Al-Qur'an, hadits Nabi ﷺ, dan amalan para ulama &amp; habaib — lengkap dengan Arab, latin, dan terjemahan.</p>
+  </div>
+</div>
+
+<div class="search-sec">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="q" type="search" placeholder="Cari doa (mis. rezeki, orang tua, selamat)…" oninput="render()" autocomplete="off">
+  </div>
+</div>
+
+<div class="chips" id="chips"></div>
+<div id="content"></div>
+
+<footer>
+  <b>Doa Pilihan</b> — bonus Mimbar Digital<br>
+  Disusun dari Al-Qur'an, Sunnah, &amp; amalan ulama Ahlus Sunnah wal Jama'ah
+</footer>
+
+<div class="toast" id="toast">Tersalin ✓</div>
+
+<script>
+/* ============ DATA DOA ============ */
+var KAT=[
+  {nm:"Pembuka Majelis",ic:"🕌"},
+  {nm:"Dari Al-Qur'an",ic:"📖"},
+  {nm:"Dari Hadits Nabi ﷺ",ic:"☝️"},
+  {nm:"Pilihan Ulama & Habaib",ic:"✨"},
+  {nm:"Keselamatan & Harian",ic:"🤲"},
+  {nm:"Penutup Majelis",ic:"📿"}
+];
+
+var DOA=[
+/* ===== 0. PEMBUKA MAJELIS ===== */
+{c:0,ti:"Doa Dilapangkan Dada (Pembuka Bicara)",
+ ar:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّنْ لِّسَانِي يَفْقَهُوا قَوْلِي",
+ l:"Rabbisyrah li shadri, wa yassir li amri, wahlul 'uqdatam mil lisani, yafqahu qauli.",
+ t:"Ya Tuhanku, lapangkanlah dadaku, mudahkanlah urusanku, dan lepaskanlah kekakuan dari lidahku, agar mereka memahami perkataanku.",
+ s:"QS. Thaha: 25-28"},
+{c:0,ti:"Doa Memohon Ilmu & Pemahaman",
+ ar:"اللَّهُمَّ أَخْرِجْنَا مِنْ ظُلُمَاتِ الْوَهْمِ، وَأَكْرِمْنَا بِنُورِ الْفَهْمِ، وَافْتَحْ عَلَيْنَا بِمَعْرِفَةِ الْعِلْمِ، وَسَهِّلْ لَنَا أَبْوَابَ فَضْلِكَ",
+ l:"Allahumma akhrijna min zhulumatil wahmi, wa akrimna bi nuril fahmi, waftah 'alaina bi ma'rifatil 'ilmi, wa sahhil lana abwaba fadhlik.",
+ t:"Ya Allah, keluarkanlah kami dari kegelapan prasangka, muliakanlah kami dengan cahaya pemahaman, bukakanlah bagi kami pengetahuan ilmu, dan mudahkanlah bagi kami pintu-pintu karunia-Mu.",
+ s:"Doa masyhur para ulama"},
+{c:0,ti:"Doa Menambah Ilmu & Rezeki",
+ ar:"رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا، وَأَلْحِقْنِي بِالصَّالِحِينَ",
+ l:"Rabbi zidni 'ilman warzuqni fahman, wa alhiqni bish-shalihin.",
+ t:"Ya Tuhanku, tambahkanlah ilmu kepadaku, karuniakanlah aku pemahaman, dan pertemukanlah aku dengan orang-orang saleh.",
+ s:"QS. Thaha: 114 & Asy-Syu'ara: 83"},
+{c:0,ti:"Doa Pembuka Pertemuan",
+ ar:"اللَّهُمَّ افْتَحْ لَنَا أَبْوَابَ رَحْمَتِكَ، وَانْشُرْ عَلَيْنَا خَزَائِنَ عُلُومِكَ، بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ",
+ l:"Allahummaftah lana abwaba rahmatik, wansyur 'alaina khaza'ina 'ulumik, bi rahmatika ya arhamar-rahimin.",
+ t:"Ya Allah, bukakanlah bagi kami pintu-pintu rahmat-Mu, dan bentangkanlah atas kami perbendaharaan ilmu-Mu, dengan rahmat-Mu wahai Yang Maha Penyayang.",
+ s:"Doa masyhur majelis ilmu"},
+
+/* ===== 1. DARI AL-QUR'AN ===== */
+{c:1,ti:"Doa Sapu Jagat (Kebaikan Dunia & Akhirat)",
+ ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+ l:"Rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, wa qina 'adzaban-nar.",
+ t:"Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami dari siksa api neraka.",
+ s:"QS. Al-Baqarah: 201"},
+{c:1,ti:"Doa Agar Hati Tetap Teguh",
+ ar:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ",
+ l:"Rabbana la tuzigh qulubana ba'da idz hadaitana, wa hab lana mil ladunka rahmah, innaka antal-wahhab.",
+ t:"Ya Tuhan kami, janganlah Engkau condongkan hati kami kepada kesesatan setelah Engkau beri kami petunjuk, dan karuniakanlah kepada kami rahmat dari sisi-Mu. Sesungguhnya Engkaulah Maha Pemberi.",
+ s:"QS. Ali Imran: 8"},
+{c:1,ti:"Doa Memohon Ampunan",
+ ar:"رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ",
+ l:"Rabbana innana amanna faghfir lana dzunubana wa qina 'adzaban-nar.",
+ t:"Ya Tuhan kami, sesungguhnya kami telah beriman, maka ampunilah dosa-dosa kami dan peliharalah kami dari siksa api neraka.",
+ s:"QS. Ali Imran: 16"},
+{c:1,ti:"Doa Memohon Kesabaran & Keteguhan",
+ ar:"رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+ l:"Rabbana afrigh 'alaina shabran wa tsabbit aqdamana wanshurna 'alal-qaumil-kafirin.",
+ t:"Ya Tuhan kami, limpahkanlah kesabaran kepada kami, kokohkanlah pendirian kami, dan tolonglah kami menghadapi orang-orang kafir.",
+ s:"QS. Al-Baqarah: 250"},
+{c:1,ti:"Doa untuk Kedua Orang Tua",
+ ar:"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+ l:"Rabbighfir li wa liwalidayya warhamhuma kama rabbayani shaghira.",
+ t:"Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah keduanya sebagaimana mereka menyayangiku di waktu kecil.",
+ s:"QS. Al-Isra': 24"},
+{c:1,ti:"Doa Keluarga Sakinah",
+ ar:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+ l:"Rabbana hab lana min azwajina wa dzurriyyatina qurrata a'yun, waj'alna lil-muttaqina imama.",
+ t:"Ya Tuhan kami, anugerahkanlah kepada kami pasangan dan keturunan kami sebagai penyejuk hati, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.",
+ s:"QS. Al-Furqan: 74"},
+{c:1,ti:"Doa Agar Rajin Shalat",
+ ar:"رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
+ l:"Rabbij'alni muqimash-shalati wa min dzurriyyati, Rabbana wa taqabbal du'a'.",
+ t:"Ya Tuhanku, jadikanlah aku dan anak cucuku orang yang tetap mendirikan shalat. Ya Tuhan kami, kabulkanlah doaku.",
+ s:"QS. Ibrahim: 40"},
+{c:1,ti:"Doa Nabi Adam (Pengakuan Dosa)",
+ ar:"رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+ l:"Rabbana zhalamna anfusana wa il lam taghfir lana wa tarhamna lanakunanna minal-khasirin.",
+ t:"Ya Tuhan kami, kami telah menzalimi diri kami sendiri. Jika Engkau tidak mengampuni kami dan tidak merahmati kami, niscaya kami termasuk orang-orang yang merugi.",
+ s:"QS. Al-A'raf: 23"},
+{c:1,ti:"Doa Nabi Yunus (Saat Kesulitan)",
+ ar:"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+ l:"La ilaha illa anta subhanaka inni kuntu minazh-zhalimin.",
+ t:"Tidak ada Tuhan selain Engkau. Maha Suci Engkau. Sesungguhnya aku termasuk orang-orang yang zalim.",
+ s:"QS. Al-Anbiya': 87"},
+{c:1,ti:"Doa Memohon Kecukupan Rezeki",
+ ar:"رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",
+ l:"Rabbi inni lima anzalta ilayya min khairin faqir.",
+ t:"Ya Tuhanku, sesungguhnya aku sangat memerlukan segala kebaikan yang Engkau turunkan kepadaku.",
+ s:"QS. Al-Qashash: 24"},
+{c:1,ti:"Doa Mensyukuri Nikmat",
+ ar:"رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ",
+ l:"Rabbi auzi'ni an asykura ni'matakallati an'amta 'alayya wa 'ala walidayya wa an a'mala shalihan tardhah.",
+ t:"Ya Tuhanku, berilah aku ilham untuk mensyukuri nikmat-Mu yang telah Engkau anugerahkan kepadaku dan kepada kedua orang tuaku, dan agar aku mengerjakan amal saleh yang Engkau ridhai.",
+ s:"QS. An-Naml: 19"},
+{c:1,ti:"Doa Penyerahan Diri (Hasbunallah)",
+ ar:"حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ",
+ l:"Hasbunallahu wa ni'mal wakil.",
+ t:"Cukuplah Allah menjadi penolong kami, dan Allah sebaik-baik pelindung.",
+ s:"QS. Ali Imran: 173"},
+{c:1,ti:"Doa Memohon Rahmat & Petunjuk",
+ ar:"رَبَّنَا آتِنَا مِنْ لَّدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
+ l:"Rabbana atina mil ladunka rahmataw wa hayyi' lana min amrina rasyada.",
+ t:"Ya Tuhan kami, berikanlah rahmat kepada kami dari sisi-Mu dan sempurnakanlah petunjuk yang lurus bagi kami dalam urusan kami.",
+ s:"QS. Al-Kahf: 10"},
+
+/* ===== 2. DARI HADITS ===== */
+{c:2,ti:"Sayyidul Istighfar (Penghulu Istighfar)",
+ ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+ l:"Allahumma anta rabbi la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastatha'tu, a'udzu bika min syarri ma shana'tu, abu'u laka bi ni'matika 'alayya, wa abu'u bi dzanbi faghfir li fa innahu la yaghfirudz-dzunuba illa anta.",
+ t:"Ya Allah, Engkau Tuhanku, tiada Tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu. Aku akan setia pada perjanjian-Mu semampuku. Aku berlindung kepada-Mu dari keburukan perbuatanku. Aku mengakui nikmat-Mu atasku dan mengakui dosaku, maka ampunilah aku. Sebab tiada yang mengampuni dosa selain Engkau.",
+ s:"HR. Bukhari"},
+{c:2,ti:"Doa Memohon Petunjuk, Takwa & Kecukupan",
+ ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
+ l:"Allahumma inni as'alukal-huda wat-tuqa wal-'afafa wal-ghina.",
+ t:"Ya Allah, sesungguhnya aku memohon kepada-Mu petunjuk, ketakwaan, terpeliharanya diri (dari yang haram), dan kecukupan.",
+ s:"HR. Muslim"},
+{c:2,ti:"Doa Dimudahkan Berdzikir & Beribadah",
+ ar:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+ l:"Allahumma a'inni 'ala dzikrika wa syukrika wa husni 'ibadatik.",
+ t:"Ya Allah, bantulah aku untuk selalu mengingat-Mu, bersyukur kepada-Mu, dan beribadah dengan baik kepada-Mu.",
+ s:"HR. Abu Dawud, sahih"},
+{c:2,ti:"Doa Dihilangkan Gelisah & Lilitan Hutang",
+ ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+ l:"Allahumma inni a'udzu bika minal-hammi wal-hazani, wal-'ajzi wal-kasali, wal-bukhli wal-jubni, wa dhala'id-daini wa ghalabatir-rijal.",
+ t:"Ya Allah, aku berlindung kepada-Mu dari rasa cemas dan sedih, dari lemah dan malas, dari kikir dan penakut, dari lilitan hutang dan tekanan orang-orang.",
+ s:"HR. Bukhari"},
+{c:2,ti:"Doa Memohon Keteguhan Hati",
+ ar:"يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+ l:"Ya muqallibal-qulubi tsabbit qalbi 'ala dinik.",
+ t:"Wahai Yang Maha Membolak-balikkan hati, teguhkanlah hatiku di atas agama-Mu.",
+ s:"HR. Tirmidzi"},
+{c:2,ti:"Doa Ilmu Bermanfaat, Rezeki & Amal",
+ ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+ l:"Allahumma inni as'aluka 'ilman nafi'an, wa rizqan thayyiban, wa 'amalan mutaqabbala.",
+ t:"Ya Allah, sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima.",
+ s:"HR. Ibnu Majah, sahih"},
+{c:2,ti:"Doa Kebaikan Agama, Dunia & Akhirat",
+ ar:"اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي",
+ l:"Allahumma ashlih li dinilladzi huwa 'ishmatu amri, wa ashlih li dunyayallati fiha ma'asyi, wa ashlih li akhiratillati fiha ma'adi.",
+ t:"Ya Allah, perbaikilah agamaku yang menjadi penjaga urusanku, perbaikilah duniaku yang menjadi tempat hidupku, dan perbaikilah akhiratku yang menjadi tempat kembaliku.",
+ s:"HR. Muslim"},
+{c:2,ti:"Doa Ampunan Menyeluruh",
+ ar:"اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ",
+ l:"Allahummaghfir li dzanbi kullah, diqqahu wa jillah, wa awwalahu wa akhirah, wa 'alaniyatahu wa sirrah.",
+ t:"Ya Allah, ampunilah seluruh dosaku, yang kecil dan yang besar, yang pertama dan yang terakhir, yang tampak dan yang tersembunyi.",
+ s:"HR. Muslim"},
+{c:2,ti:"Doa Qunut (Nazilah/Witir)",
+ ar:"اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ",
+ l:"Allahummahdini fiman hadaita, wa 'afini fiman 'afaita, wa tawallani fiman tawallaita, wa barik li fima a'thaita, wa qini syarra ma qadhaita.",
+ t:"Ya Allah, berilah aku petunjuk sebagaimana mereka yang Engkau beri petunjuk, berilah aku keselamatan sebagaimana mereka yang Engkau selamatkan, uruslah aku sebagaimana mereka yang Engkau urus, berkahilah apa yang Engkau berikan kepadaku, dan lindungilah aku dari keburukan apa yang Engkau tetapkan.",
+ s:"HR. Abu Dawud & Tirmidzi"},
+
+/* ===== 3. ULAMA & HABAIB ===== */
+{c:3,ti:"Doa Rabithah (Tawassul kepada Para Shalihin)",
+ ar:"اللَّهُمَّ إِنَّا نَسْأَلُكَ بِجَاهِ نَبِيِّكَ الْمُصْطَفَى، وَبِبَرَكَةِ أَوْلِيَائِكَ وَالصَّالِحِينَ، أَنْ تُصْلِحَ قُلُوبَنَا وَأَحْوَالَنَا، وَتَجْمَعَ شَمْلَنَا عَلَى طَاعَتِكَ",
+ l:"Allahumma inna nas'aluka bi jahi nabiyyikal-mushthafa, wa bi barakati auliya'ika wash-shalihin, an tushliha qulubana wa ahwalana, wa tajma'a syamlana 'ala tha'atik.",
+ t:"Ya Allah, kami memohon kepada-Mu dengan kemuliaan Nabi-Mu yang terpilih dan keberkahan para wali serta orang saleh, perbaikilah hati dan keadaan kami, serta himpunkanlah kebersamaan kami di atas ketaatan kepada-Mu.",
+ s:"Doa tawassul masyhur (Aswaja)"},
+{c:3,ti:"Doa Penutup Ratib Al-Haddad",
+ ar:"يَا قَوِيُّ يَا مَتِينُ اكْفِ شَرَّ الظَّالِمِينَ. يَا أَرْحَمَ الرَّاحِمِينَ، تُبْ عَلَيْنَا يَا تَوَّابُ يَا رَحِيمُ",
+ l:"Ya Qawiyyu ya Matin ikfi syarrazh-zhalimin. Ya arhamar-rahimin, tub 'alaina ya Tawwabu ya Rahim.",
+ t:"Wahai Yang Maha Kuat lagi Maha Kokoh, cukupkanlah (lindungilah) kami dari keburukan orang-orang zalim. Wahai Yang Maha Penyayang, terimalah taubat kami, wahai Yang Maha Menerima taubat lagi Maha Penyayang.",
+ s:"Ratib Al-Haddad — Imam Abdullah bin Alwi Al-Haddad"},
+{c:3,ti:"Doa Memohon Pertolongan (Ya Hayyu Ya Qayyum)",
+ ar:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+ l:"Ya Hayyu ya Qayyum bi rahmatika astaghits, ashlih li sya'ni kullah, wa la takilni ila nafsi tharfata 'ain.",
+ t:"Wahai Yang Maha Hidup lagi Maha Berdiri Sendiri, dengan rahmat-Mu aku memohon pertolongan. Perbaikilah seluruh urusanku, dan janganlah Engkau serahkan aku kepada diriku sendiri walau sekejap mata.",
+ s:"HR. Nasa'i (al-Kubra) & diamalkan para habaib"},
+{c:3,ti:"Doa Akhir yang Baik (Husnul Khatimah)",
+ ar:"اللَّهُمَّ أَحْسِنْ عَاقِبَتَنَا فِي الْأُمُورِ كُلِّهَا، وَأَجِرْنَا مِنْ خِزْيِ الدُّنْيَا وَعَذَابِ الْآخِرَةِ",
+ l:"Allahumma ahsin 'aqibatana fil-umuri kulliha, wa ajirna min khizyid-dunya wa 'adzabil-akhirah.",
+ t:"Ya Allah, baguskanlah akhir dari segala urusan kami, dan selamatkanlah kami dari kehinaan dunia serta azab akhirat.",
+ s:"HR. Ahmad — amalan para ulama"},
+{c:3,ti:"Doa Memohon Ridha & Surga",
+ ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ، وَأَعُوذُ بِكَ مِنْ سَخَطِكَ وَالنَّارِ",
+ l:"Allahumma inni as'aluka ridhaka wal-jannah, wa a'udzu bika min sakhathika wan-nar.",
+ t:"Ya Allah, sesungguhnya aku memohon kepada-Mu keridhaan-Mu dan surga, dan aku berlindung kepada-Mu dari murka-Mu dan neraka.",
+ s:"HR. Ibnu Majah — amalan ahli dzikir"},
+{c:3,ti:"Shalawat Munjiyat (Penyelamat)",
+ ar:"اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِينَا بِهَا مِنْ جَمِيعِ الْأَهْوَالِ وَالْآفَاتِ، وَتَقْضِي لَنَا بِهَا جَمِيعَ الْحَاجَاتِ، وَتُطَهِّرُنَا بِهَا مِنْ جَمِيعِ السَّيِّئَاتِ",
+ l:"Allahumma shalli 'ala sayyidina Muhammadin shalatan tunjina biha min jami'il-ahwali wal-afat, wa taqdhi lana biha jami'al-hajat, wa tuthahhiruna biha min jami'is-sayyi'at.",
+ t:"Ya Allah, limpahkanlah shalawat kepada junjungan kami Nabi Muhammad, shalawat yang dengannya Engkau selamatkan kami dari segala ketakutan dan bencana, Engkau penuhi segala kebutuhan kami, dan Engkau sucikan kami dari segala keburukan.",
+ s:"Shalawat masyhur (Aswaja)"},
+
+/* ===== 4. KESELAMATAN & HARIAN ===== */
+{c:4,ti:"Doa Selamat Dunia Akhirat",
+ ar:"اللَّهُمَّ إِنَّا نَسْأَلُكَ سَلَامَةً فِي الدِّينِ، وَعَافِيَةً فِي الْجَسَدِ، وَزِيَادَةً فِي الْعِلْمِ، وَبَرَكَةً فِي الرِّزْقِ، وَتَوْبَةً قَبْلَ الْمَوْتِ، وَرَحْمَةً عِنْدَ الْمَوْتِ، وَمَغْفِرَةً بَعْدَ الْمَوْتِ",
+ l:"Allahumma inna nas'aluka salamatan fid-din, wa 'afiyatan fil-jasad, wa ziyadatan fil-'ilm, wa barakatan fir-rizq, wa taubatan qablal-maut, wa rahmatan 'indal-maut, wa maghfiratan ba'dal-maut.",
+ t:"Ya Allah, kami memohon kepada-Mu keselamatan dalam agama, kesehatan jasmani, bertambahnya ilmu, keberkahan rezeki, taubat sebelum mati, rahmat ketika mati, dan ampunan setelah mati.",
+ s:"Doa selamat masyhur"},
+{c:4,ti:"Doa Tolak Bala & Keburukan",
+ ar:"اللَّهُمَّ ادْفَعْ عَنَّا الْبَلَاءَ وَالْوَبَاءَ وَالْفَحْشَاءَ، وَالشَّدَائِدَ وَالْمِحَنَ، مَا ظَهَرَ مِنْهَا وَمَا بَطَنَ، عَنْ بَلَدِنَا هَذَا خَاصَّةً، وَعَنْ سَائِرِ بِلَادِ الْمُسْلِمِينَ عَامَّةً",
+ l:"Allahummad-fa' 'annal-bala'a wal-waba'a wal-fahsya', wasy-syada'ida wal-mihan, ma zhahara minha wa ma bathan, 'an baladina hadza khashshah, wa 'an sa'iri biladil-muslimina 'ammah.",
+ t:"Ya Allah, jauhkanlah dari kami bencana, wabah, kekejian, kesulitan, dan cobaan, yang tampak maupun yang tersembunyi, khususnya dari negeri kami ini, dan umumnya dari seluruh negeri kaum muslimin.",
+ s:"Doa tolak bala masyhur"},
+{c:4,ti:"Doa Dilapangkan & Diberkahi Rezeki",
+ ar:"اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+ l:"Allahummakfini bi halalika 'an haramik, wa aghnini bi fadhlika 'amman siwak.",
+ t:"Ya Allah, cukupkanlah aku dengan rezeki-Mu yang halal sehingga aku tidak membutuhkan yang haram, dan kayakanlah aku dengan karunia-Mu sehingga aku tidak bergantung kepada selain-Mu.",
+ s:"HR. Tirmidzi, hasan"},
+{c:4,ti:"Doa Memohon Kesehatan (Afiat)",
+ ar:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",
+ l:"Allahumma 'afini fi badani, Allahumma 'afini fi sam'i, Allahumma 'afini fi bashari, la ilaha illa anta.",
+ t:"Ya Allah, sehatkanlah tubuhku, sehatkanlah pendengaranku, sehatkanlah penglihatanku. Tiada Tuhan selain Engkau.",
+ s:"HR. Abu Dawud"},
+{c:4,ti:"Doa Kebaikan untuk Kaum Muslimin",
+ ar:"اللَّهُمَّ اغْفِرْ لِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ، وَالْمُسْلِمِينَ وَالْمُسْلِمَاتِ، الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ، إِنَّكَ سَمِيعٌ قَرِيبٌ مُجِيبُ الدَّعَوَاتِ",
+ l:"Allahummaghfir lil-mu'minina wal-mu'minat, wal-muslimina wal-muslimat, al-ahya'i minhum wal-amwat, innaka sami'un qaribun mujibud-da'awat.",
+ t:"Ya Allah, ampunilah kaum mukminin dan mukminat, muslimin dan muslimat, yang masih hidup maupun yang telah wafat. Sesungguhnya Engkau Maha Mendengar, Maha Dekat, lagi Maha Mengabulkan doa.",
+ s:"Doa masyhur (diriwayatkan oleh Tirmidzi dll)"},
+{c:4,ti:"Doa Kelapangan dari Segala Kesulitan",
+ ar:"لَا إِلَهَ إِلَّا اللهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+ l:"La ilaha illallahul-'Azhimul-Halim, la ilaha illallahu Rabbul-'Arsyil-'Azhim, la ilaha illallahu Rabbus-samawati wa Rabbul-ardhi wa Rabbul-'Arsyil-Karim.",
+ t:"Tiada Tuhan selain Allah Yang Maha Agung lagi Maha Penyantun. Tiada Tuhan selain Allah, Tuhan 'Arsy yang agung. Tiada Tuhan selain Allah, Tuhan langit, Tuhan bumi, dan Tuhan 'Arsy yang mulia.",
+ s:"HR. Bukhari & Muslim (doa saat ditimpa kesulitan)"},
+
+/* ===== 5. PENUTUP MAJELIS ===== */
+{c:5,ti:"Doa Kafaratul Majelis (Penutup Pertemuan)",
+ ar:"سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+ l:"Subhanakallahumma wa bihamdik, asyhadu an la ilaha illa anta, astaghfiruka wa atubu ilaik.",
+ t:"Maha Suci Engkau ya Allah, dan dengan memuji-Mu. Aku bersaksi bahwa tiada Tuhan selain Engkau. Aku memohon ampun dan bertaubat kepada-Mu.",
+ s:"HR. Tirmidzi, sahih"},
+{c:5,ti:"Doa Penerimaan Amal",
+ ar:"رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ، وَتُبْ عَلَيْنَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
+ l:"Rabbana taqabbal minna innaka antas-sami'ul-'alim, wa tub 'alaina innaka antat-tawwabur-rahim.",
+ t:"Ya Tuhan kami, terimalah (amal) dari kami. Sesungguhnya Engkau Maha Mendengar lagi Maha Mengetahui. Dan terimalah taubat kami, sesungguhnya Engkau Maha Penerima taubat lagi Maha Penyayang.",
+ s:"QS. Al-Baqarah: 127-128"},
+{c:5,ti:"Doa Permohonan Penutup (Jami')",
+ ar:"رَبَّنَا آتِنَا مَا وَعَدْتَنَا عَلَى رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ",
+ l:"Rabbana wa atina ma wa'adtana 'ala rusulika wa la tukhzina yaumal-qiyamah, innaka la tukhliful-mi'ad.",
+ t:"Ya Tuhan kami, berilah kami apa yang telah Engkau janjikan kepada kami melalui rasul-rasul-Mu, dan janganlah Engkau hinakan kami pada hari kiamat. Sesungguhnya Engkau tidak pernah menyalahi janji.",
+ s:"QS. Ali Imran: 194"},
+{c:5,ti:"Penutup Doa (Shalawat & Pujian)",
+ ar:"وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ، وَالْحَمْدُ لِلّهِ رَبِّ الْعَالَمِينَ",
+ l:"Wa shallallahu 'ala sayyidina Muhammadin wa 'ala alihi wa shahbihi ajma'in, wal-hamdu lillahi rabbil-'alamin.",
+ t:"Semoga Allah melimpahkan shalawat kepada junjungan kami Nabi Muhammad, kepada keluarga dan seluruh sahabatnya. Dan segala puji bagi Allah, Tuhan semesta alam.",
+ s:"Penutup doa masyhur"}
+];
+
+/* ============ RENDER ============ */
+var curKat = -1; // -1 = semua
+
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderChips(){
+  var h='<div class="chip'+(curKat===-1?' on':'')+'" onclick="setKat(-1)">Semua ('+DOA.length+')</div>';
+  KAT.forEach(function(k,i){
+    var c=DOA.filter(function(d){return d.c===i;}).length;
+    h+='<div class="chip'+(curKat===i?' on':'')+'" onclick="setKat('+i+')">'+k.ic+' '+k.nm+'</div>';
+  });
+  document.getElementById('chips').innerHTML=h;
+}
+function setKat(i){curKat=i;document.getElementById('q').value='';renderChips();render();window.scrollTo({top:0,behavior:'smooth'});}
+
+function doaCard(d,idx){
+  return '<div class="doa">'
+    +'<div class="doa-top"><div class="doa-num">'+(idx+1)+'</div><div class="doa-ti">'+esc(d.ti)+'</div></div>'
+    +'<div class="doa-ar">'+d.ar+'</div>'
+    +'<div class="doa-lt">'+esc(d.l)+'</div>'
+    +'<div class="doa-tr">'+esc(d.t)+'</div>'
+    +'<div class="doa-ft"><div class="doa-src">'+esc(d.s)+'</div>'
+    +'<button class="copy-btn" onclick="copyDoa(this,'+DOA.indexOf(d)+')">'
+    +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Salin</button></div>'
+    +'</div>';
+}
+
+function render(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var list=DOA.filter(function(d){
+    if(curKat!==-1 && d.c!==curKat) return false;
+    if(!q) return true;
+    return (d.ti.toLowerCase().indexOf(q)>=0)||(d.t.toLowerCase().indexOf(q)>=0)||(d.l.toLowerCase().indexOf(q)>=0)||(d.s.toLowerCase().indexOf(q)>=0);
+  });
+  var el=document.getElementById('content');
+  if(!list.length){ el.innerHTML='<div class="empty"><div class="big">🔍</div>Tidak ada doa yang cocok'+(q?' dengan "'+esc(q)+'"':'')+'.</div>'; return; }
+  var h='';
+  if(q){
+    h+='<div class="sec-lbl"><span class="ic">🔍</span><h3>Hasil pencarian</h3><span class="cnt">'+list.length+' doa</span></div>';
+    h+='<div class="list">'+list.map(doaCard).join('')+'</div>';
+  } else if(curKat!==-1){
+    h+='<div class="sec-lbl"><span class="ic">'+KAT[curKat].ic+'</span><h3>'+KAT[curKat].nm+'</h3><span class="cnt">'+list.length+' doa</span></div>';
+    h+='<div class="list">'+list.map(doaCard).join('')+'</div>';
+  } else {
+    KAT.forEach(function(k,i){
+      var sub=DOA.filter(function(d){return d.c===i;});
+      h+='<div class="sec-lbl"><span class="ic">'+k.ic+'</span><h3>'+k.nm+'</h3><span class="cnt">'+sub.length+' doa</span></div>';
+      h+='<div class="list">'+sub.map(doaCard).join('')+'</div>';
+    });
+  }
+  el.innerHTML=h;
+}
+
+function copyDoa(btn,i){
+  var d=DOA[i];
+  var txt=d.ti+'\n\n'+d.ar+'\n\n'+d.l+'\n\n"'+d.t+'"\n('+d.s+')';
+  function ok(){btn.classList.add('done');btn.innerHTML='✓ Tersalin';showToast();setTimeout(function(){btn.classList.remove('done');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Salin';},1600);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok).catch(function(){fallback(txt);ok();});}
+  else{fallback(txt);ok();}
+}
+function fallback(txt){try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e){}}
+var toastT;
+function showToast(){var t=document.getElementById('toast');t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},1500);}
+
+function toggleTheme(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  var nw=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',nw);
+  document.getElementById('theme-btn').textContent=nw==='dark'?'☀️':'🌙';
+  try{localStorage.setItem('doa-theme',nw);}catch(e){}
+}
+(function(){try{var t=localStorage.getItem('doa-theme');if(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('theme-btn').textContent=t==='dark'?'☀️':'🌙';}}catch(e){}})();
+
+renderChips();
+render();
+</script>
+</body>
+</html>
