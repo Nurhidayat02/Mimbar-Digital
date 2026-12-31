@@ -1,16 +1,21 @@
 {
+  "id": "/",
   "name": "Mimbar Digital",
   "short_name": "Mimbar Digital",
-  "description": "83 Khutbah Jumat & Hari Raya — Ahlus Sunnah wal Jamaah",
-  "start_url": "/",
+  "description": "103 Khutbah Jumat & Hari Raya plus bonus Bekal Ramadhan, Perangkat Jumat, dan Doa Pilihan — Ahlus Sunnah wal Jama'ah",
+  "start_url": "/index.html?source=pwa",
   "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#1E4D35",
   "theme_color": "#1E4D35",
-  "orientation": "portrait-primary",
   "lang": "id",
+  "dir": "ltr",
+  "categories": ["education", "books", "lifestyle"],
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
